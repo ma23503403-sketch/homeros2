@@ -6910,7 +6910,7 @@ const m=document.getElementById('main');if(m){new MutationObserver(inject).obser
 (()=>{const CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",storageBucket:"homeros-game.firebasestorage.app",messagingSenderId:"323282949374",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
 const B='https://www.gstatic.com/firebasejs/10.14.1/';let P=null;
 const boot=()=>P||(P=(async()=>{const[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
-const app=a.initializeApp(CFG),auth=au.getAuth(app),d=db.getDatabase(app);
+const app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app),d=db.getDatabase(app);
 let me=await new Promise(r=>{const u=au.onAuthStateChanged(auth,x=>{u();r(x)})});
 if(!me)me=(await au.signInAnonymously(auth)).user;
 return{db,d,uid:me.uid}})().catch(e=>{P=null;throw e}));
@@ -10935,6 +10935,7 @@ function setup(pg){
   if(u===ME_UN){U={st:'me'};su('err','هذا اسم المستخدم الخاص بك.');swSync();upd();return}
   if(saved(u)){U={st:'saved',z:u};su('ok','اسم المستخدم هذا محفوظ بالفعل ضمن جهات اتصالك.','عرض جهة الاتصال',function(){viewC(u)});swSync();upd();return}
   var d=DIR.filter(function(x){return x.u===u})[0]||(P[u]?{u:u,n:P[u][0]}:null);
+  if(!d&&window.hmRealUser){var rr=hmRealUser(u);if(rr==='wait'){su('chk','');return}if(rr==='me'){U={st:'me'};su('err','هذا اسم المستخدم الخاص بك.');swSync();upd();return}if(rr)d={u:u,n:P[u]?P[u][0]:u}}
   if(!d){U={st:'none'};su('err','اسم المستخدم هذا غير موجود على هوميروس.');swSync();upd();return}
   if(UK[u]&&!ver[u]&&!sharedGrp(u)){
    U={st:'key',d:d};su('ok','اسم المستخدم هذا موجود على هوميروس.');
@@ -12219,13 +12220,14 @@ return api})();
 <script>
 /* هوميروس: اسم المستخدم فريد على مستوى كل المستخدمين (يعمل مع نظام التسجيل الأصلي) */
 (function(){var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
-var C={},Q={},R=null;
+var C={},Q={},NM={},MY={},R=null;
 function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
  var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app);
  for(var i=0;i<60&&!auth.currentUser;i++)await new Promise(function(r){setTimeout(r,500)});
  if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),auth:auth}})();return R}
+window.hmRealUser=function(u){u=String(u||'').toLowerCase();if(u in C){if(C[u]){if(!P[u])P[u]=[NM[u]||u,'#2c7a73'];return true}return MY[u]?'me':false}hmTaken(u);return 'wait'};
 window.hmTaken=function(u,strict){u=String(u||'').toLowerCase();if(u in C)return C[u];
- if(!Q[u]){Q[u]=1;ready().then(function(x){return x.db.get(x.db.ref(x.d,'names/'+u)).then(function(sn){var v=sn.val();C[u]=!!(v&&v.uid&&v.uid!==x.auth.currentUser.uid);
+ if(!Q[u]){Q[u]=1;ready().then(function(x){return x.db.get(x.db.ref(x.d,'names/'+u.replace(/[.#$\[\]\/\s]/g,'_'))).then(function(sn){var v=sn.val();C[u]=!!(v&&v.uid&&v.uid!==x.auth.currentUser.uid);NM[u]=v&&v.n||'';MY[u]=!!(v&&v.uid&&v.uid===x.auth.currentUser.uid);
    var e=document.activeElement;if(e&&e.tagName==='INPUT')e.dispatchEvent(new Event('input',{bubbles:true}))})}).catch(function(){C[u]=false})}
  return strict?'wait':false}})()</script>
 <script>
@@ -12341,7 +12343,7 @@ function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.al
  if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),me:auth.currentUser}})();return R}
 function J(k,f){try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}}
 function cl(u){return String(u||'').toLowerCase().replace(/[^a-z0-9_.]/g,'')}
-async function uidOf(un){if(un in UID)return UID[un];var x=await ready(),v=(await x.db.get(x.db.ref(x.d,'names/'+un))).val();UID[un]=(v&&v.uid&&v.uid!==x.me.uid)?v.uid:null;if(UID[un])UN[UID[un]]=un;return UID[un]}
+async function uidOf(un){if(un in UID)return UID[un];var x=await ready(),v=(await x.db.get(x.db.ref(x.d,'names/'+un.replace(/[.#$\[\]\/\s]/g,'_')))).val();UID[un]=(v&&v.uid&&v.uid!==x.me.uid)?v.uid:null;if(UID[un])UN[UID[un]]=un;return UID[un]}
 function nm(k){return(typeof P!=='undefined'&&P[k]&&P[k][0])||k}
 async function sync(){if(busy||typeof PFOL==='undefined')return;busy=1;try{var x=await ready(),cur={};
  Object.keys(PFOL).forEach(function(k){if(PFOL[k]&&k!=='me'&&/^[a-z0-9_.]+$/.test(k))cur[k]=1});
@@ -12388,7 +12390,7 @@ async function tick(){try{if(typeof posts==='undefined')return;var x=await ready
     x.db.push(x.db.ref(x.d,'fx/'+p.nid+'/c'),e).then(function(r){c[2]._sent=r.key;delete c[2]._pend}).catch(function(){delete c[2]._pend})})(c,p)}}
  /* منشورات الحسابات الخاصة التي أتابعها */
  var fl=Object.keys(J('hm_fsent','{}'));
- for(var k of fl){if(pl[k])continue;pl[k]=1;if(!(k in UID)){var v=(await x.db.get(x.db.ref(x.d,'names/'+k))).val();UID[k]=v&&v.uid&&v.uid!==x.me.uid?v.uid:null}
+ for(var k of fl){if(pl[k])continue;pl[k]=1;if(!(k in UID)){var v=(await x.db.get(x.db.ref(x.d,'names/'+k.replace(/[.#$\[\]\/\s]/g,'_')))).val();UID[k]=v&&v.uid&&v.uid!==x.me.uid?v.uid:null}
   var f=UID[k];if(!f)continue;
   x.db.onChildAdded(x.db.query(x.db.ref(x.d,'pfeed/'+f),x.db.limitToLast(30)),function(sn){var v=sn.val();if(!v||!v.t||!v.un||sn.key in att&&0)return;
    if(posts.some(function(q){return q.nid===sn.key}))return;var u=who(v.un,v.n);if(!u)return;
