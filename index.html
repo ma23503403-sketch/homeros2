@@ -2880,7 +2880,7 @@ upd:['تحديثات التطبيق',`<div style="padding:16px"><b>هوميرو�
   const s1=()=>{const c=CO[ci];cg.innerHTML=(PH?T2('الرقم الجديد','سيصلك رمز التفعيل على رقمك الجديد برسالة SMS نصيّة.'):T2('إضافة حساب','أدخل رقم هاتفك ليصلك رمز تفعيل برسالة SMS. إن كان لك حساب فسيُفتح، وإلا ننشئ لك حسابًا جديدًا.'))+`<div class="hx-f" id="cf" style="cursor:pointer"><label>الدولة</label><span style="font-size:24px">${c[1]}</span><b style="flex:1;font-weight:500">${c[0]}</b><span style="opacity:.45">‹</span></div><div class="hx-f"><label>رقم الهاتف</label><b dir="ltr" style="padding-inline-end:12px;border-inline-end:1px solid rgba(128,128,128,.3)">+${c[2]}</b><input id="cv" dir="ltr" inputmode="tel" placeholder="00 0000 0000"></div><button class="hx-fab" id="cs" disabled>→</button>`;const cv=$('#cv'),cs=$('#cs'),dg=()=>cv.value.replace(/\D/g,'').replace(/^0+/,'');cv.oninput=()=>cs.disabled=!(dg().length>=8&&dg().length<=11);cs.onclick=()=>{val='+'+c[2]+' '+dg();send();s2()};$('#cf').onclick=()=>{const o=hxBS(CO.map((x,n)=>`<button class="hx-r" data-n="${n}"><span style="font-size:24px">${x[1]}</span><span class="hx-t"><b>${x[0]}</b></span><span dir="ltr" style="opacity:.55">+${x[2]}</span></button>`).join(''));o.querySelectorAll('[data-n]').forEach(r=>r.onclick=()=>{ci=+r.dataset.n;o.remove();s1()})};setTimeout(()=>cv.focus(),80)};
   const s0=()=>{cg.innerHTML=`<div style="text-align:center;margin-top:30px"><svg width="170" height="150" viewBox="0 0 170 150" fill="none"><ellipse cx="85" cy="138" rx="58" ry="7" fill="rgba(128,128,128,.14)"/><rect x="92" y="16" width="52" height="104" rx="14" fill="#34c759" stroke="#6d28d9" stroke-width="6"/><rect x="104" y="24" width="28" height="6" rx="3" fill="#6d28d9"/><rect x="40" y="46" width="52" height="68" rx="9" fill="#86c232" stroke="#15803d" stroke-width="5" transform="rotate(-8 66 80)"/><rect x="52" y="64" width="26" height="22" rx="4" fill="#facc15" stroke="#a16207" stroke-width="3" transform="rotate(-8 66 80)"/></svg></div>`+T2('تغيير الرقم','يمكنك تغيير رقم هاتفك في هوميروس من هنا. تبقى هويتك وحسابك ورسائلك وجهات اتصالك كما هي، ويتغير الرقم فقط.')+`<button class="hx-r hx-lk" id="kp" dir="ltr" style="justify-content:center;font-size:17px;margin-top:40px">${ST.ph?'إبقاء '+esc(ST.ph):'إلغاء'}</button><button class="hx-btn" id="gn" style="margin-top:6px">تغيير الرقم</button>`;$('#kp').onclick=()=>settingsSheet('acct');$('#gn').onclick=s1};
   PH?s0():s1()}
- if(pg==='chun'){const i1=$('#un1'),m=$('#un2'),RES=['admin','homeros','homer','support','help'],chk=()=>{const u=i1.value.trim().replace(/^@/,'').toLowerCase();if(u===ME_UN){m.textContent='هذا اسمك الحالي';m.style.color='';return 0}if(!/^[a-z0-9._]{3,24}$/.test(u)){m.textContent='من 3 إلى 24 حرفًا: a-z و 0-9 و . و _';m.style.color='';return 0}if(P[u]||RES.includes(u)){m.textContent='هذا الاسم محجوز، جرّب اسمًا آخر';m.style.color='#d33';return 0}m.textContent='✓ الاسم متاح';m.style.color='#1a9b4b';return u};i1.oninput=chk;$('#un3').onclick=()=>{const u=chk();if(!u)return shareToast('اختر اسمًا صالحًا ومتاحًا');PROF.un=u;ME_UN=u;try{localStorage.setItem('hm_prof',JSON.stringify(PROF))}catch(_){}if(ST.accs){const a=ST.accs.find(x=>x.em===ST.em);if(a)a.un=u}svST();shareToast('تم تغيير اسم المستخدم');settingsSheet('acct')}}
+ if(pg==='chun'){const i1=$('#un1'),m=$('#un2'),RES=['admin','homeros','homer','support','help'],chk=()=>{const u=i1.value.trim().replace(/^@/,'').toLowerCase();if(u===ME_UN){m.textContent='هذا اسمك الحالي';m.style.color='';return 0}if(!/^[a-z0-9._]{3,24}$/.test(u)){m.textContent='من 3 إلى 24 حرفًا: a-z و 0-9 و . و _';m.style.color='';return 0}if(P[u]||RES.includes(u)||hmTaken(u)){m.textContent='هذا الاسم محجوز، جرّب اسمًا آخر';m.style.color='#d33';return 0}m.textContent='✓ الاسم متاح';m.style.color='#1a9b4b';return u};i1.oninput=chk;$('#un3').onclick=()=>{const u=chk();if(!u)return shareToast('اختر اسمًا صالحًا ومتاحًا');PROF.un=u;ME_UN=u;try{localStorage.setItem('hm_prof',JSON.stringify(PROF))}catch(_){}if(ST.accs){const a=ST.accs.find(x=>x.em===ST.em);if(a)a.un=u}svST();shareToast('تم تغيير اسم المستخدم');settingsSheet('acct')}}
  if(pg==='chpw'){const p1=$('#pw1'),bars=[...document.querySelectorAll('.pwb')],lab=$('#pw4'),hh=v=>[...v].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7),sc=v=>(v.length>=8)+(/[a-z]/i.test(v)&&/\d/.test(v))+(v.length>=12)+(/[^a-z0-9]/i.test(v)&&v.length>=8);p1.oninput=()=>{const n=sc(p1.value),c=['#d33','#e08a00','#1a9b4b','#1a9b4b'][Math.max(0,n-1)];bars.forEach((b,i)=>b.style.background=i<n?c:'var(--line,#ddd)');lab.textContent=p1.value?['ضعيفة','مقبولة','جيدة','قوية'][Math.max(0,n-1)]||'ضعيفة':'8 أحرف على الأقل مع حروف وأرقام'};$('#pw3').onclick=()=>{const a=p1.value,c=$('#pw2').value,o=$('#pw0');if(o&&hh(o.value)!==ST.pwh)return shareToast('كلمة السر الحالية غير صحيحة');if(a.length<8||!/[a-z]/i.test(a)||!/\d/.test(a))return shareToast('8 أحرف على الأقل مع حروف وأرقام');if(a!==c)return shareToast('الكلمتان غير متطابقتين');ST.pwh=hh(a);svST();shareToast('تم حفظ كلمة السر');settingsSheet('acct')}}
  if(pg==='sw')document.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>{const a=(ST.accs||[])[+b.dataset.ac];if(!a||a.em===ST.em)return;ST.em=a.em;PROF.un=ME_UN=a.un;try{localStorage.setItem('hm_prof',JSON.stringify(PROF))}catch(_){}svST();shareToast('تم التبديل إلى @'+a.un);settingsSheet('acct')});
  if(pg==='menu'){const ba=document.querySelector('#hxad');if(ba)ba.onclick=hxAddSheet}
@@ -3137,7 +3137,7 @@ function step1old(){const sel=new Set();
   hoShell(3,`<div class='ho-hd'>${DOVE}<h2>أشخاص قد تعرفهم</h2><p>تابع من يعجبك لتبدأ صفحتك بمحتوى تحبه.</p></div>${l.length?l.map((k,i)=>{const q=sugInfo(k);return `<div class='ho-rw' style='animation-delay:${i*40}ms'><span class='ho-av'>${av(k,54)}</span><div class='ho-nm'><b>${esc(P[k][0])}</b><small><bdi dir='ltr'>@${esc(k)}</bdi></small><span>${esc(q.why)}</span></div><button class='ho-fl${PFOL[k]?' on':''}' data-sf='${k}'>${PFOL[k]?'تتابعه ✓':'متابعة'}</button></div>`}).join(''):`<div style='padding:40px 0;text-align:center;color:var(--mute)'>لا توجد اقتراحات الآن</div>`}`,ft(),hoDone);
   hoEl.onclick=e=>{const f=e.target.closest('[data-sf]');if(f){const k=f.dataset.sf;if(PBK[k])return;PFOL[k]=!PFOL[k];if(!PFOL[k]){try{NB[k]=false}catch(x){}}f.classList.toggle('on',!!PFOL[k]);f.textContent=PFOL[k]?'تتابعه ✓':'متابعة';sf();$('#hoft').innerHTML=ft();return}if(e.target.closest('#hod'))hoDone()}}
  function step0(){openSheet(`<div class='top'><h1 class='sp' style='font-size:18px'>إنشاء حساب هوميروس</h1></div><div class='body' id='obb' style='padding:16px'><div style='text-align:center;font-size:46px'>🕊️</div>${[['nm','الاسم الكامل','text'],['un','اسم المستخدم (إنجليزي)','text'],['ph','رقم الهاتف','tel']].map(f=>`<input id='f_${f[0]}' type='${f[2]}' placeholder='${f[1]}' autocomplete='off' style='width:100%;box-sizing:border-box;margin:6px 0;padding:13px;border:1.5px solid #d5dedd;border-radius:12px;font:inherit;${f[0]!=='nm'?'direction:ltr;text-align:right':''}'>`).join('')}<small id='fe' style='display:block;color:#c0392b;min-height:18px'></small><small class='mute' style='display:block'>اسم المستخدم هو هويتك في هوميروس: تظهر به للناس وتُراسَل به. الرقم يُستخدم للعثور على الأصدقاء فقط.</small><button class='obp' id='obg'>التالي</button></div>`);
-  $('#obg').onclick=()=>{const v=k=>$('#f_'+k).value.trim(),un=v('un').toLowerCase(),e=$('#fe');if(v('nm').length<2)return e.textContent='اكتب اسمك';if(!/^[a-z0-9._]{3,20}$/.test(un))return e.textContent='اسم المستخدم: 3 إلى 20 حرفاً إنجليزياً أو أرقاماً أو . _';if(P[un])return e.textContent='اسم المستخدم مستخدم بالفعل';if(!/^\+?\d{8,15}$/.test(v('ph').replace(/[\s-]/g,'')))return e.textContent='رقم الهاتف غير صحيح';PROF.un=un;PROF.nm=v('nm');ME_UN=un;P.me[0]=v('nm');try{localStorage.setItem('hm_prof',JSON.stringify(PROF))}catch(x){}ST.ph=v('ph');svST();step1()}}
+  $('#obg').onclick=()=>{const v=k=>$('#f_'+k).value.trim(),un=v('un').toLowerCase(),e=$('#fe');if(v('nm').length<2)return e.textContent='اكتب اسمك';if(!/^[a-z0-9._]{3,20}$/.test(un))return e.textContent='اسم المستخدم: 3 إلى 20 حرفاً إنجليزياً أو أرقاماً أو . _';if(P[un]||hmTaken(un,1)===true)return e.textContent='اسم المستخدم مستخدم بالفعل';if(hmTaken(un,1)==='wait')return e.textContent='جارٍ التحقق من الاسم… اضغط التالي مرة أخرى';if(!/^\+?\d{8,15}$/.test(v('ph').replace(/[\s-]/g,'')))return e.textContent='رقم الهاتف غير صحيح';PROF.un=un;PROF.nm=v('nm');ME_UN=un;P.me[0]=v('nm');try{localStorage.setItem('hm_prof',JSON.stringify(PROF))}catch(x){}ST.ph=v('ph');svST();step1()}}
  if(PROF.nm)P.me[0]=PROF.nm;
  /* تسجيل الدخول: ترحيب ← بريد ← اسم مستخدم ← هاتف ← رمز ← اسم (واجهة جاهزة لربط خادم حقيقي) */
  const ae=document.createElement('div');ae.id='au';ae.style.cssText='position:fixed;inset:0;z-index:99999;background:var(--bg);color:var(--ink);overflow:auto;direction:rtl;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box;display:none';document.body.appendChild(ae);{const sy=document.createElement('style');sy.textContent=`
@@ -3248,7 +3248,7 @@ function authGo(){
  phone=()=>{if(hmLocked(k)){authGo();return er(hmWait(hmLocked(k)))}const C=[['+20','🇪🇬'],['+966','🇸🇦'],['+971','🇦🇪'],['+965','🇰🇼'],['+974','🇶🇦'],['+973','🇧🇭'],['+968','🇴🇲'],['+962','🇯🇴'],['+964','🇮🇶'],['+212','🇲🇦'],['+249','🇸🇩']];show(hd('أكّد رقم هاتفك','اختر الدولة واكتب الرقم المسجّل في حسابك')+`<div style='display:flex;gap:8px;direction:ltr'><select id='f0' class='asel' aria-label='كود الدولة'>${C.map(c=>`<option value='${c[0]}'>${c[1]} ${c[0]}</option>`).join('')}</select>${inp('f1','رقم الهاتف','tel',1)}</div>`+ES+nx('إرسال الرمز'),authGo);$('#aun').onclick=()=>{const cc=$('#f0').value,d=$('#f1').value.replace(/\D/g,'').replace(/^0+/,''),r=String(a.ph).trim(),rd=r.replace(/\D/g,'');if(d.length<7||d.length>12)return er('رقم الهاتف غير صحيح');const ok=/^(\+|00)/.test(r)?rd.replace(/^00/,'')===cc.slice(1)+d:rd.replace(/^0+/,'')===d;if(!ok){if(!fail())er('الرقم لا يطابق المسجّل في الحساب');return}AU.ph=cc+d;otS(finish,phone,null,fail)}};
  if(em)otS(phone,authGo,em.replace(/^(.).*(@.*)$/,'$1•••$2'),fail);else phone()}
  function emS(g){show(hd(g?'بريد Google':'بريدك الإلكتروني',g?'أدخل بريد Gmail الذي تريد الدخول به':'نستخدمه لاستعادة حسابك وإشعاراتك')+inp('f1',g?'name@gmail.com':'name@example.com','email',1)+ES+nx('التالي'),authGo);$('#aun').onclick=()=>{const v=$('#f1').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v))return er('البريد غير صحيح');if(g&&!/@(gmail|googlemail)\.com$/.test(v))return er('أدخل بريد Gmail');if(hxFind(v))return er('هذا البريد مسجّل بالفعل، سجّل الدخول بدلًا من ذلك');AU.em=v;otS(()=>phS(),()=>emS(),v)}}
- function unS(){const sg='';show(hd('اختر اسم مستخدم','هو هويتك في هوميروس: يظهر للناس تحت صورتك وتُراسَل به')+inp('f1','username','text',1)+`<small id='aue2' style='display:block;min-height:20px'></small>`+nx('التالي'),bdS);const f=$('#f1'),h=$('#aue2'),ok=()=>{const u=f.value.trim().toLowerCase();if(!/^[a-z0-9._]{3,20}$/.test(u)){h.style.color='#c0392b';h.textContent='3 إلى 20: حروف إنجليزية أو أرقام أو . _';return 0}if(P[u]){h.style.color='#c0392b';h.textContent='مستخدم بالفعل';return 0}h.style.color='#0e7c78';h.textContent='✓ متاح';return u};f.oninput=ok;f.value=sg;if(sg)ok();$('#aun').onclick=()=>{const u=ok();if(u){AU.un=u;finS()}}}
+ function unS(){const sg='';show(hd('اختر اسم مستخدم','هو هويتك في هوميروس: يظهر للناس تحت صورتك وتُراسَل به')+inp('f1','username','text',1)+`<small id='aue2' style='display:block;min-height:20px'></small>`+nx('التالي'),bdS);const f=$('#f1'),h=$('#aue2'),ok=()=>{const u=f.value.trim().toLowerCase();if(!/^[a-z0-9._]{3,20}$/.test(u)){h.style.color='#c0392b';h.textContent='3 إلى 20: حروف إنجليزية أو أرقام أو . _';return 0}if(P[u]||hmTaken(u)){h.style.color='#c0392b';h.textContent='مستخدم بالفعل';return 0}h.style.color='#0e7c78';h.textContent='✓ متاح';return u};f.oninput=ok;f.value=sg;if(sg)ok();$('#aun').onclick=()=>{const u=ok();if(u){AU.un=u;finS()}}}
  function phS(){const C=[['+966','🇸🇦'],['+20','🇪🇬'],['+971','🇦🇪'],['+965','🇰🇼'],['+974','🇶🇦'],['+973','🇧🇭'],['+968','🇴🇲'],['+962','🇯🇴'],['+212','🇲🇦'],['+249','🇸🇩']];show(hd('رقم هاتفك','سنرسل لك رمز تحقق من 6 أرقام. الرقم لا يظهر لأحد ويُستخدم للعثور على الأصدقاء')+`<div style='display:flex;gap:8px;direction:ltr'><select id='f0' class='asel'>${C.map(c=>`<option>${c[1]} ${c[0]}</option>`).join('')}</select>${inp('f1','5xxxxxxxx','tel',1)}</div>`+ES+nx('إرسال الرمز'),()=>emS());$('#aun').onclick=()=>{const d=$('#f1').value.replace(/\D/g,'').replace(/^0+/,'');if(d.length<7||d.length>12)return er('رقم الهاتف غير صحيح');AU.ph=$('#f0').value.split(' ')[1]+d;otS(pwS)}}
  function otS(done,bk,tg,onFail){AU.code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);let t=30,tries=0;const born=Date.now();show(hd('أدخل الرمز','أرسلنا رمزاً إلى <span dir="ltr">'+(tg||AU.ph)+'</span>')+inp('f1','000000','tel',1).replace("class='aui","class='aui aco")+ES+`<small class='mute' style='display:block'>نسخة تجريبية: الرمز يظهر لك هنا لأن إرسال ${tg?'البريد':'SMS'} يحتاج خادماً</small><button class='aubp aubg' id='aur' disabled>إعادة الإرسال بعد 30</button>`,bk||phS);{const bn=document.createElement('div');bn.className='abn';bn.innerHTML=`رمزك التجريبي: <b style='font-size:22px;letter-spacing:4px'>${AU.code}</b>`;$('#f1').closest('label').before(bn)}const f=$('#f1'),r=$('#aur');f.maxLength=6;f.focus();f.oninput=()=>{if(f.value.length===6){if(tries>=5||Date.now()-born>3e5){er('انتهى هذا الرمز، اطلب رمزًا جديدًا');f.value=''}else if(f.value===AU.code)done();else{tries++;f.value='';if(onFail&&onFail())return;er(tries>=5?'محاولات كثيرة، اطلب رمزًا جديدًا':'الرمز غير صحيح')}}};r.onclick=()=>otS(done,bk,tg,onFail);tm=setInterval(()=>{t--;if(t>0)r.textContent='إعادة الإرسال بعد '+t;else{clearInterval(tm);r.disabled=false;r.textContent='إعادة إرسال الرمز'}},1000)}
  function nmS(){show(hd('ما اسمك؟','الاسم الذي يراه أصدقاؤك في ملفك الشخصي')+inp('f1','الاسم الكامل','text')+ES+nx('إنشاء الحساب'),unS);$('#f1').value=AU.gn||'';$('#aun').onclick=()=>{const n=$('#f1').value.trim();if(n.length<2)return er('اكتب اسمك');AU.nm=n;pwS()}}
@@ -6428,8 +6428,8 @@ const sv=()=>{try{localStorage.setItem(LS,JSON.stringify(W))}catch(_){}};
 const photo=()=>{if(W.photo)return W.photo;try{return JSON.parse(localStorage.getItem('hm_prof')||'{}').photo||''}catch(_){return''}};
 const un=()=>{try{return JSON.parse(localStorage.getItem('hm_prof')||'{}').un||'yousef.alharbi'}catch(_){return'yousef.alharbi'}};
 const WK=[['هبة صلاح','ممرض',4.95,522,36,44],['كابتن هاني','مندوب',4.9,412,50,47],['أمل السيد','ممرض',4.8,287,40,40],['سيف الدين','كهربائي',4.6,198,84,62],['مريم عادل','مدرس',4.7,341,64,90],['يوسف نبيل','سباك',4.5,120,14,88],['نادر فؤاد','نجار',4.4,76,55,52],['منى كمال','ممرض',4.7,210,70,30],['عمرو حسن','كهربائي',4.85,330,28,70],['طارق سعيد','سباك',4.9,265,75,75],['ليلى فتحي','مصور',4.8,150,20,25],['ياسر منير','فني تكييف',4.65,180,60,20],['سامي رفعت','مندوب',4.3,64,45,66],['محمود طه','ميكانيكي',4.7,150,30,35],['رضا السيد','نقاش',4.6,98,60,55],['إيهاب جمال','سائق',4.8,420,45,68],['سلمى نور','طباخ',4.9,233,25,50],['وليد منصور','حلاق',4.5,310,72,45],['داليا عصام','خياط',4.8,176,52,28],['د. كريم فهمي','طبيب',4.9,610,38,80],['أحمد زكي','محامي',4.7,142,80,38],['نهى حسام','مبرمج',4.8,88,15,60],['هاجر علي','تنظيف',4.6,205,66,82],['مازن خالد','مصمم',4.7,120,34,18],['سمر عبد الله','مترجم',4.8,95,58,12]].map(a=>({n:a[0],p:a[1],r:a[2],t:a[3],x:a[4],y:a[5],km:+(Math.hypot(a[4]-49,a[5]-50)*.3).toFixed(1)}));
-const avp=()=>{const m={};WK.forEach(w=>{if(w.p!=='مندوب')m[w.p]=(m[w.p]||0)+1});return m};
-const find=v=>{const n=nz(v);return WK.filter(w=>w.p!=='مندوب'&&(!n||nz(w.p).includes(n)||nz(w.n).includes(n))).sort((a,b)=>b.r-a.r||a.km-b.km)};
+const avp=()=>{const m={};WK.concat(window.HMW||[]).forEach(w=>{if(w.p!=='مندوب')m[w.p]=(m[w.p]||0)+1});return m};
+const find=v=>{const n=nz(v);return WK.concat(window.HMW||[]).filter(w=>w.p!=='مندوب'&&(!n||nz(w.p).includes(n)||nz(w.n).includes(n))).sort((a,b)=>b.r-a.r||a.km-b.km)};
 const tz=m=>{if(!__tipOk(m))return;const d=document.createElement('div');d.className='wk-t';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 const ov=()=>{const o=document.createElement('div');o.className='wk-ov';document.body.appendChild(o);return o};
 const avh=(w,s)=>`<span class="wk-av" style="width:${s}px;height:${s}px;background:${pc(w.p)[2]};border-color:${pc(w.p)[2]}55;font-size:${s/2.3}px">${esc(w.n[0])}</span>`;
@@ -7264,7 +7264,7 @@ async function inbStart(){
  catch(e){INB.R=null;if(++INB.tries<4)setTimeout(inbStart,15000*INB.tries)}
  INB.busy=0}
 function inbGot(d){
- if(st||TM||LV)return;
+ if(st||TM||LV||!document.getElementById('gm'))return;
  if(!d||typeof d!=='object'||!IDRX.test(d.from||'')||d.from===did||!/^[A-Z0-9]{5}$/.test(d.code||'')||(d.ty!=='r'&&d.ty!=='t'))return;
  const key=d.from+':'+d.code;let rec=INB.seen[key];
  if(rec){const gap=Date.now()-rec.last;rec.last=Date.now();if(!(rec.done&&gap>12000))return}
@@ -12216,5 +12216,185 @@ document.addEventListener('input',e=>{const t=e.target;if(!t||t.id!=='inp')retur
 setTimeout(()=>boot().catch(()=>{}),1200);
 return api})();
 </script>
+<script>
+/* هوميروس: اسم المستخدم فريد على مستوى كل المستخدمين (يعمل مع نظام التسجيل الأصلي) */
+(function(){var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+var C={},Q={},R=null;
+function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+ var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app);
+ for(var i=0;i<60&&!auth.currentUser;i++)await new Promise(function(r){setTimeout(r,500)});
+ if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),auth:auth}})();return R}
+window.hmTaken=function(u,strict){u=String(u||'').toLowerCase();if(u in C)return C[u];
+ if(!Q[u]){Q[u]=1;ready().then(function(x){return x.db.get(x.db.ref(x.d,'names/'+u)).then(function(sn){var v=sn.val();C[u]=!!(v&&v.uid&&v.uid!==x.auth.currentUser.uid);
+   var e=document.activeElement;if(e&&e.tagName==='INPUT')e.dispatchEvent(new Event('input',{bubbles:true}))})}).catch(function(){C[u]=false})}
+ return strict?'wait':false}})()</script>
+<script>
+/* هوميروس: ربط المنشورات العامة بين المستخدمين الحقيقيين عبر Firebase */
+(function(){
+var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+function ago(ts){var m=Math.max(0,Math.floor((Date.now()-ts)/6e4));return m<1?'الآن':m<60?'منذ '+m+' د':m<1440?'منذ '+Math.floor(m/60)+' س':'منذ '+Math.floor(m/1440)+' يوم'}
+(async function(){try{
+var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app),d=db.getDatabase(app);
+var me=await new Promise(function(r){var n=0,t=setInterval(function(){if(auth.currentUser){clearInterval(t);r(auth.currentUser)}else if(++n>80){clearInterval(t);r(null)}},500)});if(!me)return;
+var prof={};try{prof=JSON.parse(localStorage.getItem('hm_prof')||'{}')}catch(e){}
+var seen={},tm=0;
+posts.forEach(function(p){if(p.u==='me')p._pub=1});
+function later(){clearTimeout(tm);tm=setTimeout(function(){try{if(tab==='home')render()}catch(e){}},700)}
+db.onChildAdded(db.query(db.ref(d,'feed'),db.limitToLast(40)),function(sn){
+ var k=sn.key,v=sn.val();if(!v||seen[k]||v.uid===me.uid||!v.un||!v.t)return;seen[k]=1;
+ var u=String(v.un).toLowerCase().replace(/[^a-z0-9_.]/g,'');if(!u)return;
+ if(!P[u])P[u]=[v.n||u,'#2c7a73'];
+ if(posts.some(function(p){return p.nid===k}))return;
+ var p={u:u,t:String(v.t).slice(0,2000),s:-1,im:'',l:0,lk:0,bk:0,c:[],when:ago(v.ts||Date.now()),nid:k};
+ posts.push(p);later()});
+setInterval(function(){posts.forEach(function(p){
+ if(p.u!=='me'||p._pub)return;p._pub=1;if(!p.t)return;
+ db.push(db.ref(d,(function(){try{return JSON.parse(localStorage.getItem('hm_st')||'{}').priv}catch(e){return 0}})()?'pfeed/'+me.uid:'feed'),{uid:me.uid,un:prof.un||'',n:prof.nm||prof.name||prof.un||'',t:String(p.t).slice(0,2000),ts:db.serverTimestamp()}).then(function(r){p.nid=r.key;seen[r.key]=1}).catch(function(){p._pub=0})})},1500);
+}catch(e){console.warn('feed',e)}})();
+})()</script>
+<script>
+/* هوميروس: الخريطة الحقيقية للمهن + حالة "متاح في اللعبة" */
+(function(){
+var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+var DB,me,mine=null,lastW=null;window.HMW=[];
+function base(){return(window.HMRM&&HMRM.base)||[30.0444,31.2357]}
+function km(a,b,c,d){var R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)*Math.sin(y/2);return +(2*R*Math.asin(Math.sqrt(h))).toFixed(1)}
+function prof(){try{return JSON.parse(localStorage.getItem('hm_prof')||'{}')}catch(e){return{}}}
+function jobs(W){return(W.pro||[]).map(function(x){return String(x&&(x.n||x.p||x.name)||x)}).filter(Boolean).slice(0,10)}
+function loc(cb){if(mine)return cb(mine);if(!navigator.geolocation)return cb(null);navigator.geolocation.getCurrentPosition(function(p){mine=[Math.round(p.coords.latitude*100)/100,Math.round(p.coords.longitude*100)/100];cb(mine)},function(){cb(null)},{timeout:8000})}
+function pub(){var W=lastW;if(!DB||!W)return;var r=DB.db.ref(DB.d,'map/'+me.uid),j=jobs(W);
+ if(!W.on||!j.length){DB.db.remove(r).catch(function(){});return}
+ loc(function(l){if(!l)return;var p=prof();DB.db.set(r,{un:p.un||'',n:p.nm||p.name||p.un||'',jobs:j,lat:l[0],lng:l[1],ts:Date.now()}).catch(function(){})})}
+window.hmWorkPub=function(W){lastW=W;pub()};
+var lastS='';setInterval(function(){try{var x=localStorage.getItem('hm_work')||'';if(x&&x!==lastS){lastS=x;window.hmWorkPub(JSON.parse(x))}}catch(e){}},2500);
+(async function(){try{
+var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app),d=db.getDatabase(app);
+me=await new Promise(function(r){var n=0,t=setInterval(function(){if(auth.currentUser){clearInterval(t);r(auth.currentUser)}else if(++n>80){clearInterval(t);r(null)}},500)});if(!me)return;
+DB={db:db,d:d};
+try{lastW=JSON.parse(localStorage.getItem('hm_work')||'null');if(lastW)pub()}catch(e){}
+db.onValue(db.ref(d,'map'),function(sn){var out=[],now=Date.now();
+ sn.forEach(function(c){var v=c.val();if(!v||c.key===me.uid||!v.jobs||now-(v.ts||0)>7*864e5)return;
+  (v.jobs||[]).forEach(function(job){var w={n:v.n||v.un,p:job,r:0,t:0,real:1,uid:c.key,un:v.un};
+   Object.defineProperty(w,'x',{get:function(){return 50+(v.lng-base()[1])/.0009}});
+   Object.defineProperty(w,'y',{get:function(){return 50-(v.lat-base()[0])/.0007}});
+   Object.defineProperty(w,'km',{get:function(){var b=base();return km(b[0],b[1],v.lat,v.lng)}});out.push(w)})});
+ window.HMW=out;try{if(window.HMRM)HMRM.wkSig=''}catch(e){}});
+/* الحضور: متاح فقط وأنت داخل اللعبة */
+var pr=db.ref(d,'pres/'+me.uid),cur=null;
+function setP(g){if(g===cur)return;cur=g;db.set(pr,{g:g,ts:Date.now()}).catch(function(){})}
+db.onDisconnect(pr).set({g:false,ts:Date.now()});
+setInterval(function(){setP(!!document.getElementById('gm')&&!document.hidden)},1500);
+document.addEventListener('visibilitychange',function(){if(document.hidden)setP(false)});
+window.addEventListener('pagehide',function(){setP(false)});
+var PR={};db.onValue(db.ref(d,'pres'),function(sn){PR={};sn.forEach(function(c){var v=c.val();PR[c.key]=!!(v&&v.g)});window.HMPRES=PR});
+}catch(e){console.warn('map',e)}})();
+})()</script>
+<script>
+/* هوميروس: العثور على الأصدقاء من جهات الاتصال (الرقم يُحفظ كبصمة SHA-256 وليس كرقم) */
+(function(){var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+var R=null;
+function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+ var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app);
+ for(var i=0;i<80&&!auth.currentUser;i++)await new Promise(function(r){setTimeout(r,500)});
+ if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),me:auth.currentUser}})();return R}
+function key(n){var d=String(n||'').replace(/\D/g,'');return d.length>=8?d.slice(-9):''}
+async function hash(n){var k=key(n);if(!k)return'';var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hm:'+k));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('').slice(0,40)}
+function J(k,f){try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}}
+function addP(un,n){un=String(un||'').toLowerCase().replace(/[^a-z0-9_.]/g,'');if(un&&typeof P!=='undefined'&&!P[un])P[un]=[n||un,'#2c7a73']}
+function addC(un,n){addP(un,n);un=String(un||'').toLowerCase().replace(/[^a-z0-9_.]/g,'');try{if(un&&typeof SGX!=='undefined')SGX[un]='من جهات اتصالك'}catch(e){}}
+J('hm_cm','[]').forEach(function(x){addC(x.un,x.n)});
+/* نشر بصمة رقمي (إن كان "العثور عليّ بالرقم" مفعّلًا) */
+var last='';
+setInterval(async function(){try{var st=J('hm_st','{}'),ph=st.ph||'',on=st.phSvc!==false&&!!ph,sig=on?ph:'';if(sig===last)return;last=sig;
+ var x=await ready(),old=localStorage.getItem('hm_phh');
+ if(old&&(!on||true)){try{await x.db.remove(x.db.ref(x.d,'phone/'+old))}catch(e){}localStorage.removeItem('hm_phh')}
+ if(!on)return;var h=await hash(ph);if(!h)return;var p=J('hm_prof','{}');
+ await x.db.set(x.db.ref(x.d,'phone/'+h),{uid:x.me.uid,un:p.un||'',n:p.nm||p.name||p.un||''});localStorage.setItem('hm_phh',h)}catch(e){last=''}},3000);
+/* مطابقة جهات الاتصال التي يختارها المستخدم */
+async function match(list){try{var x=await ready(),hs={},names={};
+ for(var c of list||[]){var nm=(c.name&&c.name[0])||'';for(var t of c.tel||[]){var h=await hash(t);if(h){hs[h]=1;names[h]=nm}}}
+ var found=[],mine=localStorage.getItem('hm_phh');
+ await Promise.all(Object.keys(hs).slice(0,400).map(async function(h){if(h===mine)return;var v=(await x.db.get(x.db.ref(x.d,'phone/'+h))).val();if(v&&v.un&&v.uid!==x.me.uid)found.push({un:v.un,n:names[h]||v.n||v.un})}));
+ var old=J('hm_cm','[]');found.forEach(function(f){if(!old.some(function(o){return o.un===f.un}))old.push(f);addC(f.un,f.n)});
+ localStorage.setItem('hm_cm',JSON.stringify(old.slice(0,400)));
+ try{if(found.length&&typeof shareToast==='function')shareToast('وجدنا '+found.length+' من جهات اتصالك على هوميروس')}catch(e){}
+ try{if(typeof render==='function'&&typeof tab!=='undefined'&&(tab==='msgs'||tab==='home'))render()}catch(e){}}catch(e){}}
+window.hmMatchContacts=match;
+try{if(navigator.contacts&&navigator.contacts.select){var o=navigator.contacts.select.bind(navigator.contacts);navigator.contacts.select=async function(){var r=await o.apply(null,arguments);match(r);return r}}}catch(e){}
+
+/* البحث بالرقم: تكتب الرقم فيظهر اسم المستخدم، والتواصل يتم بالاسم */
+function isPh(v){return /^\d{8,15}$/.test(String(v||'').replace(/[\s\-()+]/g,''))}
+var PC={};
+async function byPhone(v){var h=await hash(v);if(!h)return null;if(h in PC)return PC[h];var x=await ready();var q=(await x.db.get(x.db.ref(x.d,'phone/'+h))).val();var r=q&&q.un&&q.uid!==x.me.uid?{un:q.un,n:q.n}:null;PC[h]=r;return r}
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='ncq'||!isPh(t.value))return;var v=t.value;byPhone(v).then(function(r){if(t.value!==v)return;setTimeout(function(){var b=document.querySelector('[data-o="hmfind"] span:last-child');if(b)b.textContent=r?'وجدنا @'+r.un+' — اضغط للمراسلة':'لا يوجد حساب بهذا الرقم'},60)}).catch(function(){})});
+window.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-o="hmfind"]');if(!b)return;var i=document.getElementById('ncq');if(!i||!isPh(i.value))return;e.stopPropagation();e.preventDefault();byPhone(i.value).then(function(r){if(!r){try{shareToast('لا يوجد حساب بهذا الرقم')}catch(_){}return}addP(r.un,r.n);i.value='@'+r.un;i.dispatchEvent(new Event('input',{bubbles:true}));setTimeout(function(){var b2=document.querySelector('[data-o="hmfind"]');if(b2)b2.click()},80)}).catch(function(){})},true);
+})()</script>
+<script>
+/* هوميروس: المتابعة الحقيقية + اقتراحات (من يتابعه من تتابعهم، ومن يتابعك) */
+(function(){var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+var R=null,UID={},UN={},prev=null,busy=0,busy2=0;
+function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+ var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app);
+ for(var i=0;i<80&&!auth.currentUser;i++)await new Promise(function(r){setTimeout(r,500)});
+ if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),me:auth.currentUser}})();return R}
+function J(k,f){try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}}
+function cl(u){return String(u||'').toLowerCase().replace(/[^a-z0-9_.]/g,'')}
+async function uidOf(un){if(un in UID)return UID[un];var x=await ready(),v=(await x.db.get(x.db.ref(x.d,'names/'+un))).val();UID[un]=(v&&v.uid&&v.uid!==x.me.uid)?v.uid:null;if(UID[un])UN[UID[un]]=un;return UID[un]}
+function nm(k){return(typeof P!=='undefined'&&P[k]&&P[k][0])||k}
+async function sync(){if(busy||typeof PFOL==='undefined')return;busy=1;try{var x=await ready(),cur={};
+ Object.keys(PFOL).forEach(function(k){if(PFOL[k]&&k!=='me'&&/^[a-z0-9_.]+$/.test(k))cur[k]=1});
+ if(prev===null){prev=J('hm_fsent','{}')}
+ var my=J('hm_prof','{}'),me=cl(my.un),mn=my.nm||my.name||me;
+ for(var k of Object.keys(cur)){if(prev[k])continue;var u=await uidOf(k);if(u){await x.db.set(x.db.ref(x.d,'fol/'+x.me.uid+'/'+u),{un:k,n:nm(k)});await x.db.set(x.db.ref(x.d,'fby/'+u+'/'+x.me.uid),{un:me,n:mn})}prev[k]=1}
+ for(var k of Object.keys(prev)){if(cur[k])continue;var u=await uidOf(k);if(u){await x.db.remove(x.db.ref(x.d,'fol/'+x.me.uid+'/'+u));await x.db.remove(x.db.ref(x.d,'fby/'+u+'/'+x.me.uid))}delete prev[k]}
+ localStorage.setItem('hm_fsent',JSON.stringify(prev))}catch(e){}busy=0}
+function sug(un,n,why){un=cl(un);if(!un||un==='me'||PFOL[un])return 0;var isNew=!P[un];if(isNew)P[un]=[n||un,'#2c7a73'];try{SGX[un]=why}catch(e){}return isNew}
+async function refresh(){if(busy2||typeof PFOL==='undefined')return;busy2=1;try{var x=await ready(),my=cl(J('hm_prof','{}').un),added=0,fl=J('hm_fsent','{}');
+ for(var k of Object.keys(fl)){if(!PFOL[k])continue;var f=await uidOf(k);if(!f)continue;
+  var sn=await x.db.get(x.db.ref(x.d,'fol/'+f));sn.forEach(function(c){var v=c.val();if(!v||c.key===x.me.uid||!v.un||cl(v.un)===my)return;if(sug(v.un,v.n,'متابَع من '+String(nm(k)).split(' ')[0]))added++})}
+ var fb=await x.db.get(x.db.ref(x.d,'fby/'+x.me.uid));fb.forEach(function(c){var v=c.val();if(!v||!v.un||cl(v.un)===my)return;if(sug(v.un,v.n,'يتابعك'))added++});
+ if(added&&typeof tab!=='undefined'&&tab==='home'&&typeof render==='function')render()}catch(e){}busy2=0}
+setInterval(sync,2500);setTimeout(refresh,5000);setInterval(refresh,45000);
+})()</script>
+<script>
+/* هوميروس: تزامن الإعجابات والتعليقات + منشورات الحساب الخاص (للمتابعين فقط) */
+(function(){var B='https://www.gstatic.com/firebasejs/10.14.1/',CFG={apiKey:"AIzaSyDPxOXvJoVanajp7mimT988wLJvnPU5IuY",authDomain:"homeros-game.firebaseapp.com",databaseURL:"https://homeros-game-default-rtdb.europe-west1.firebasedatabase.app",projectId:"homeros-game",appId:"1:323282949374:web:b3f1baf49036b0ead401af"};
+var R=null,att={},pl={},UID={},tm=0;
+function ready(){if(R)return R;R=(async function(){var[a,au,db]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-database.js')]);
+ var app=a.getApps().length?a.getApp():a.initializeApp(CFG),auth=au.getAuth(app);
+ for(var i=0;i<80&&!auth.currentUser;i++)await new Promise(function(r){setTimeout(r,500)});
+ if(!auth.currentUser)throw 0;return{db:db,d:db.getDatabase(app),me:auth.currentUser}})();return R}
+function J(k,f){try{return JSON.parse(localStorage.getItem(k)||f)}catch(e){return JSON.parse(f)}}
+function cl(u){return String(u||'').toLowerCase().replace(/[^a-z0-9_.]/g,'')}
+function later(){clearTimeout(tm);tm=setTimeout(function(){try{if(typeof tab!=='undefined'&&tab==='home')render()}catch(e){}try{if(typeof savePosts==='function')savePosts()}catch(e){}},800)}
+function who(un,n){un=cl(un);if(un&&!P[un])P[un]=[n||un,'#2c7a73'];return un}
+function note(un,txt,kind,p,cid){try{var o={post:ntRef(p)};if(cid)o.cid=cid;addNote(un,txt,0,kind,o)}catch(e){}}
+function vb(un,m,f){try{return vbn(un,m,f)}catch(e){return m}}
+function attach(x,p){if(!p.nid||att[p.nid])return;att[p.nid]=1;var k=p.nid,mine=p.u==='me',seen=J('hm_fxn','{}');p._ol=p._ol||{};
+ x.db.onChildAdded(x.db.ref(x.d,'fx/'+k+'/l'),function(sn){if(sn.key===x.me.uid)return;var v=sn.val()||{};p._ol[sn.key]=1;p.l=Object.keys(p._ol).length+(p.lk?1:0);
+  var nk='l'+k+sn.key;if(mine&&!seen[nk]){seen[nk]=1;localStorage.setItem('hm_fxn',JSON.stringify(seen));var u=who(v.un,v.n);if(u)note(u,vb(u,'أعجبه منشورك','أعجبها منشورك'),'like',p)}later()});
+ x.db.onChildRemoved(x.db.ref(x.d,'fx/'+k+'/l'),function(sn){if(p._ol)delete p._ol[sn.key];p.l=Object.keys(p._ol||{}).length+(p.lk?1:0);later()});
+ x.db.onChildAdded(x.db.ref(x.d,'fx/'+k+'/c'),function(sn){var v=sn.val();if(!v||!v.t)return;var id='fx'+sn.key;p.c=p.c||[];
+  if(p.c.some(function(c){return c[2]&&(c[2].id===id||c[2]._sent===sn.key)}))return;
+  if(v.uid===x.me.uid)return;var u=who(v.un,v.n);if(!u)return;var o={t:v.ts||Date.now(),id:id};if(v.re)o.re=v.re;p.c.push([u,String(v.t).slice(0,1000),o]);
+  if(mine){var nk='c'+sn.key;if(!seen[nk]){seen[nk]=1;localStorage.setItem('hm_fxn',JSON.stringify(seen));note(u,vb(u,'علّق على منشورك: ','علّقت على منشورك: ')+v.t,'comm',p,id)}}later()})}
+async function tick(){try{if(typeof posts==='undefined')return;var x=await ready(),my=J('hm_prof','{}');
+ for(var p of posts){if(!p.nid)continue;attach(x,p);
+  var lk=!!p.lk;if(p._lks===undefined)p._lks=lk;if(lk!==p._lks){p._lks=lk;var r=x.db.ref(x.d,'fx/'+p.nid+'/l/'+x.me.uid);if(lk)x.db.set(r,{un:cl(my.un),n:my.nm||my.name||my.un||''}).catch(function(){});else x.db.remove(r).catch(function(){})}
+  for(var c of (p.c||[])){if(c[0]!=='me'||!c[1])continue;c[2]=c[2]||{};if(c[2]._sent||c[2]._pend)continue;c[2]._pend=1;
+   (function(c,p){var e={uid:x.me.uid,un:cl(my.un),n:my.nm||my.name||my.un||'',t:String(c[1]).slice(0,1000),ts:Date.now()};if(c[2].re)e.re=c[2].re;
+    x.db.push(x.db.ref(x.d,'fx/'+p.nid+'/c'),e).then(function(r){c[2]._sent=r.key;delete c[2]._pend}).catch(function(){delete c[2]._pend})})(c,p)}}
+ /* منشورات الحسابات الخاصة التي أتابعها */
+ var fl=Object.keys(J('hm_fsent','{}'));
+ for(var k of fl){if(pl[k])continue;pl[k]=1;if(!(k in UID)){var v=(await x.db.get(x.db.ref(x.d,'names/'+k))).val();UID[k]=v&&v.uid&&v.uid!==x.me.uid?v.uid:null}
+  var f=UID[k];if(!f)continue;
+  x.db.onChildAdded(x.db.query(x.db.ref(x.d,'pfeed/'+f),x.db.limitToLast(30)),function(sn){var v=sn.val();if(!v||!v.t||!v.un||sn.key in att&&0)return;
+   if(posts.some(function(q){return q.nid===sn.key}))return;var u=who(v.un,v.n);if(!u)return;
+   posts.push({u:u,t:String(v.t).slice(0,2000),s:-1,im:'',l:0,lk:0,bk:0,c:[],when:'منذ قليل',nid:sn.key});later()},function(){})}
+}catch(e){}}
+setInterval(tick,2000);
+})()</script>
 </body>
 </html>
